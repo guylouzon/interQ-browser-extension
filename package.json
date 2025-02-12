@@ -1,0 +1,13 @@
+{
+  "name": "bookmark-extension-test",
+  "version": "1.0.0",
+  "description": "Test server for Chrome bookmark extension",
+  "main": "test-server.js",
+  "scripts": {
+    "test-server": "node test-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
