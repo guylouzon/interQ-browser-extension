@@ -22,9 +22,9 @@ if (typeof importScripts === 'function') importScripts('lib/interq.js');   // Fi
     badge(tabId, '...', '#607d8b', 'Saving to interQ...');
     var res = await IQ.save(url, []);
     if (res.ok) {
-      badge(tabId, '\u2713', '#2e7d32', 'Saved to interQ');
+      badge(tabId, '\u2713', '#2e7d32', 'Saved to interQ' + (res.title ? ': ' + res.title.slice(0, 60) : ''));
     } else {
-      badge(tabId, '!', '#c62828', IQ.MESSAGES[res.reason] || 'Not saved');
+      badge(tabId, '!', '#c62828', res.message ? IQ.MESSAGES[res.reason] + ' ' + res.message : (IQ.MESSAGES[res.reason] || 'Not saved'));
       if (res.reason === 'login') api.tabs.create({ url: IQ.APP_URL });   // the app page shows the sign in form
     }
     setTimeout(function () { badge(tabId, '', '#000000', 'Save to interQ'); }, 3500);

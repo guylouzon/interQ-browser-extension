@@ -39,12 +39,12 @@
     // the last tag may still be typed in the field, cleanTags handles the raw text
     var res = await IQ.save(tabUrl, $('tags').value);
     if (res.ok) {
-      status('Saved to interQ \u2713', 'ok');
+      status('Saved to interQ \u2713' + (res.title ? ': ' + res.title.slice(0, 60) : ''), 'ok');
       setTimeout(function () { window.close(); }, 900);
       return;
     }
     $('save').disabled = false;
-    status(IQ.MESSAGES[res.reason] || 'Not saved.', 'err');
+    status(res.message ? IQ.MESSAGES[res.reason] + ' ' + res.message : (IQ.MESSAGES[res.reason] || 'Not saved.'), 'err');
     if (res.reason === 'login') {
       $('view').textContent = 'Sign in to interQ \u203a';
     }

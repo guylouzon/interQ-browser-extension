@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Save to interQ",
   "short_name": "interQ",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save the page you are on to interQ, with optional tags. One click or one shortcut.",
   "icons": {
     "16": "images/icon16.png",

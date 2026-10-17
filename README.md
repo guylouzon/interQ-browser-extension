@@ -28,12 +28,18 @@ Authentication is the interQ session cookie (SameSite=Lax, httponly) that the br
 
 Before each save the extension asks `index.php?route=retailer/app/json&ftype=constants`, which returns your member id (`me`) when signed in. If you are not signed in nothing is posted, and the extension opens the interQ app page so you can sign in.
 
-The server answers a save with a redirect, never with a "saved" message, so the extension treats an accepted POST (redirect or 2xx) as saved. It cannot read back the new item. A server-side JSON reply for this call would let the extension confirm the save (see "Follow ups").
+The save request carries `format=json`. With the server patch (`interq-obj-json`, `catalog/controller/retailer/obj.php`) interQ answers with a short JSON body, and the extension shows "Saved" only when it gets an item id above 0:
+
+    {"status":"ok","obj_id":123,"title":"Page title"}          saved
+    {"status":"error","error":"<reason>"}                      not saved (e.g. the page could not be fetched), or error "login"
+
+Without the patch a plain save only gets a redirect, which says nothing, so the extension reports "interQ didn't confirm the save" instead of a false "Saved". (A session that has already loaded the app feed gets obj.php's old JSON, which also carries obj_id, and is understood too.)
 
 ## Test checklist (per browser)
+0. Apply the obj.php server patch first (otherwise every save ends with "didn't confirm").
 1. Load the extension (below). Open https://interq.link/app/app.html and sign in.
 2. Open any article. Click the icon, type `test, demo`, press Enter. Popup says Saved.
-3. Open the app ("View saved"). The item is at the top, tagged `test` and `demo`.
+3. The popup shows "Saved to interQ: <title>". Open the app ("View saved"). The item is at the top, tagged `test` and `demo`.
 4. Press `Alt+Shift+S` on another article: green check on the icon. Check the app again.
 5. Right-click a link, "Save link to interQ".
 6. Sign out in the app, press `Alt+Shift+S`: red ! on the icon and the app page opens.
@@ -64,7 +70,7 @@ The same files should convert: `xcrun safari-web-extension-converter <this folde
 - Replaces the earlier bookmark-sync placeholder (it pulled a feed into bookmark folders). Its files `background.js`, `popup.html`, `popup.js`, `styles.css` and `manifest.json` from that version are gone or replaced, see MIGRATE below.
 
 ## Follow ups (not done)
-- A small server reply for this call (JSON with the new item id when the request carries a flag), so the popup can say "Saved" only when interQ really stored it, and show duplicates.
+- Duplicate handling: what interQ answers when the same URL is saved twice was not checked.
 - Fetching the member's real tag list for suggestions (only recently used tags are suggested now).
 - Store listings (Chrome Web Store, Edge Add-ons, AMO) and screenshots.
 
