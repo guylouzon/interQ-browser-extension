@@ -1,0 +1,23 @@
+:root { --dark:#263238; --orange:#ff9800; --pink:#ff5e89; --muted:#607d8b; --light:#f5f5f5; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 320px; font: 14px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--dark); background: #fff; }
+.wrap { padding: 16px; }
+.logo { font: 800 20px Poppins, system-ui, sans-serif; letter-spacing: -.3px; margin-bottom: 10px; }
+.logo b { color: var(--pink); }
+.page { background: var(--light); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.ptitle { font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.phost { color: var(--muted); font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+.opt { font-weight: 400; color: var(--muted); font-size: 12px; }
+input[type=text] { width: 100%; padding: 9px 10px; border: 1.5px solid #cfd8dc; border-radius: 8px; font: inherit; }
+input[type=text]:focus { outline: none; border-color: var(--orange); }
+button { width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 999px; background: var(--dark); color: #fff; font: 600 14px Poppins, system-ui, sans-serif; cursor: pointer; }
+button:hover { background: #37474f; }
+button[disabled] { opacity: .6; cursor: default; }
+button.alt { background: transparent; color: var(--dark); border: 1.5px solid var(--dark); }
+.status { min-height: 20px; margin-top: 10px; font-size: 13px; }
+.status.ok { color: #2e7d32; font-weight: 600; }
+.status.err { color: #c62828; }
+.view { display: inline-block; margin-top: 4px; color: var(--pink); font-weight: 600; text-decoration: none; }
+.view:hover { text-decoration: underline; }
+[hidden] { display: none !important; }

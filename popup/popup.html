@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Save to interQ</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">Inter<b>Q</b></div>
+  <div id="page" class="page">
+    <div id="ptitle" class="ptitle"></div>
+    <div id="phost" class="phost"></div>
+  </div>
+  <form id="form" autocomplete="off">
+    <label for="tags">Tags <span class="opt">(optional, comma separated)</span></label>
+    <input id="tags" type="text" list="recent" placeholder="read-later, ai, recipes" maxlength="400">
+    <datalist id="recent"></datalist>
+    <button id="save" type="submit">Save to interQ</button>
+  </form>
+  <button id="allow" type="button" class="alt" hidden>Allow access to interq.link</button>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <a id="view" class="view" href="#">View saved &rsaquo;</a>
+</div>
+<script src="../lib/interq.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

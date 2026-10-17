@@ -1,104 +1,59 @@
-// Configuration for bookmark folders
-const FOLDER_NAMES = ['News Feed 1', 'News Feed 2'];
-const API_URL = 'https://newsscroller.midrehov.com/42/6x7.php?v=json&channel=58';
-const UPDATE_INTERVAL = 60; // minutes
+// interQ extension: background (service worker in Chrome/Edge/Opera, event page in Firefox)
+if (typeof importScripts === 'function') importScripts('lib/interq.js');   // Firefox loads it through manifest "scripts"
 
-// Initialize bookmark folders
-chrome.runtime.onInstalled.addListener(async () => {
-  await initializeBookmarkFolders();
-  // Set up alarm for periodic updates
-  chrome.alarms.create('updateBookmarks', {
-    periodInMinutes: UPDATE_INTERVAL
-  });
-});
+(function () {
+  'use strict';
+  var IQ = self.InterQ;
+  var api = IQ.api;
+  var MENU_PAGE = 'interq-save-page';
+  var MENU_LINK = 'interq-save-link';
 
-// Listen for alarm to update bookmarks
-chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === 'updateBookmarks') {
-    updateAllBookmarks();
-  }
-});
-
-async function initializeBookmarkFolders() {
-  const bookmarkBar = await chrome.bookmarks.getChildren('1');
-  
-  for (const folderName of FOLDER_NAMES) {
-    const existingFolder = bookmarkBar.find(b => b.title === folderName);
-    if (!existingFolder) {
-      await chrome.bookmarks.create({
-        parentId: '1',
-        title: folderName
-      });
-    }
-  }
-  
-  // Initial update of bookmarks
-  await updateAllBookmarks();
-}
-
-async function updateAllBookmarks() {
-  try {
-    const response = await fetch(API_URL);
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    const data = await response.json();
-    
-    // Get the items array from the response
-    const items = data.items || [];
-    
-    // Split the news items between the two folders
-    const totalItems = items.length;
-    const halfPoint = Math.ceil(totalItems / 2);
-    
-    const folderData = {
-      [FOLDER_NAMES[0]]: items.slice(0, halfPoint),
-      [FOLDER_NAMES[1]]: items.slice(halfPoint)
-    };
-    
-    // Update each folder with the API data
-    for (const folderName of FOLDER_NAMES) {
-      await updateFolderBookmarks(folderName, folderData);
-    }
-  } catch (error) {
-    console.error('Error updating bookmarks:', error);
-  }
-}
-
-async function updateFolderBookmarks(folderName, data) {
-  const bookmarkBar = await chrome.bookmarks.getChildren('1');
-  const folder = bookmarkBar.find(b => b.title === folderName);
-  
-  if (!folder) {
-    console.error(`Folder ${folderName} not found`);
-    return;
-  }
-  
-  // Remove existing bookmarks
-  const existingBookmarks = await chrome.bookmarks.getChildren(folder.id);
-  for (const bookmark of existingBookmarks) {
-    await chrome.bookmarks.remove(bookmark.id);
-  }
-  
-  // Add new bookmarks from API data
-  const bookmarks = data[folderName] || [];
-  for (const item of bookmarks) {
-    // Clean up the link URL by removing the redirect wrapper if present
-    let cleanUrl = item.link;
+  function badge(tabId, text, color, title) {
+    var opt = tabId != null ? { tabId: tabId } : {};
     try {
-      const url = new URL(item.link);
-      const actualLink = url.searchParams.get('link');
-      if (actualLink) {
-        cleanUrl = actualLink;
-      }
-    } catch (e) {
-      console.error('Error parsing URL:', e);
-    }
+      api.action.setBadgeText(Object.assign({ text: text }, opt));
+      if (text) api.action.setBadgeBackgroundColor(Object.assign({ color: color }, opt));
+      api.action.setTitle(Object.assign({ title: title || 'Save to interQ' }, opt));
+    } catch (e) { /* tab closed */ }
+  }
 
-    await chrome.bookmarks.create({
-      parentId: folder.id,
-      title: item.title || item.description || 'No Title',
-      url: cleanUrl
+  // saves without opening the popup (shortcut and right-click menu)
+  async function quickSave(url, tabId) {
+    badge(tabId, '...', '#607d8b', 'Saving to interQ...');
+    var res = await IQ.save(url, []);
+    if (res.ok) {
+      badge(tabId, '\u2713', '#2e7d32', 'Saved to interQ');
+    } else {
+      badge(tabId, '!', '#c62828', IQ.MESSAGES[res.reason] || 'Not saved');
+      if (res.reason === 'login') api.tabs.create({ url: IQ.APP_URL });   // the app page shows the sign in form
+    }
+    setTimeout(function () { badge(tabId, '', '#000000', 'Save to interQ'); }, 3500);
+  }
+
+  async function activeTab() {
+    var tabs = await api.tabs.query({ active: true, currentWindow: true });
+    return tabs && tabs[0];
+  }
+
+  api.commands.onCommand.addListener(async function (name) {
+    if (name !== 'quick-save') return;     // _execute_action (popup with tags) is handled by the browser
+    var tab = await activeTab();
+    if (tab) quickSave(tab.url, tab.id);
+  });
+
+  api.runtime.onInstalled.addListener(function () {
+    if (!api.contextMenus) return;
+    api.contextMenus.removeAll(function () {
+      api.contextMenus.create({ id: MENU_PAGE, title: 'Save page to interQ', contexts: ['page'] });
+      api.contextMenus.create({ id: MENU_LINK, title: 'Save link to interQ', contexts: ['link'] });
+    });
+  });
+
+  if (api.contextMenus) {
+    api.contextMenus.onClicked.addListener(function (info, tab) {
+      var tabId = tab ? tab.id : null;
+      if (info.menuItemId === MENU_LINK) quickSave(info.linkUrl, tabId);
+      else if (info.menuItemId === MENU_PAGE) quickSave(info.pageUrl || (tab && tab.url), tabId);
     });
   }
-}
+})();

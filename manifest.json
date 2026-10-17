@@ -1,29 +1,26 @@
 {
   "manifest_version": 3,
-  "name": "Bookmark Manager",
-  "version": "1.0",
-  "description": "Manages bookmarks folders with API integration",
+  "name": "Save to interQ",
+  "short_name": "interQ",
+  "version": "1.0.0",
+  "description": "Save the page you are on to interQ, with optional tags. One click or one shortcut.",
+  "icons": { "16": "images/icon16.png", "48": "images/icon48.png", "128": "images/icon128.png" },
   "action": {
-    "default_popup": "popup.html",
-    "default_icon": {
-      "16": "images/icon16.png",
-      "48": "images/icon48.png",
-      "128": "images/icon128.png"
+    "default_title": "Save to interQ",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "images/icon16.png", "48": "images/icon48.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "contextMenus", "storage"],
+  "host_permissions": ["https://interq.link/*"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+Q" },
+      "description": "Save this page to interQ (opens the tag box)"
+    },
+    "quick-save": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Save this page to interQ right away, no tags"
     }
-  },
-  "permissions": [
-    "bookmarks",
-    "alarms"
-  ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
-  "background": {
-    "service_worker": "background.js"
-  },
-  "icons": {
-    "16": "images/icon16.png",
-    "48": "images/icon48.png",
-    "128": "images/icon128.png"
   }
 }
