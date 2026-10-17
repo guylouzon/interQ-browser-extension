@@ -1,0 +1,78 @@
+/* Container for injected elements (e.g., bookmark button, notifications) */
+.my-extension-container {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 1em;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 320px;
+    font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Header styling for injected content containers */
+.my-extension-container h3 {
+    margin: 0 0 0.5em 0;
+    font-size: 1.2em;
+    color: #222;
+    font-weight: 600;
+}
+
+/* Button styles matching common theme */
+.my-extension-button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.5em 1em;
+    font-size: 1em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.my-extension-button:hover {
+    background-color: #0056b3;
+}
+
+/* Close button style for dismissible elements */
+.my-extension-close {
+    background: transparent;
+    border: none;
+    font-size: 1.2em;
+    color: #333;
+    cursor: pointer;
+    position: absolute;
+    top: 5px;
+    right: 8px;
+}
+
+/* Highlight style for selected text or injected highlights */
+.highlighted-text {
+    background-color: rgba(255, 255, 0, 0.3);
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+/* Notification message style */
+.my-extension-notification {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 0.75em 1em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    margin-bottom: 1em;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for injected elements */
+.my-extension-fade-in {
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
