@@ -47,6 +47,7 @@
     status(res.message ? IQ.MESSAGES[res.reason] + ' ' + res.message : (IQ.MESSAGES[res.reason] || 'Not saved.'), 'err');
     if (res.reason === 'login') {
       $('view').textContent = 'Sign in to interQ \u203a';
+      $('view').href = 'https://interq.link/signup-login.html?source=addon';
     }
   });
 
@@ -57,7 +58,11 @@
 
   $('view').addEventListener('click', async function (ev) {
     ev.preventDefault();
-    await IQ.openSaved();
+    if ($('view').getAttribute('href') === 'https://interq.link/signup-login.html?source=addon') {
+      await api.tabs.create({ url: 'https://interq.link/signup-login.html?source=addon' });
+    } else {
+      await IQ.openSaved();
+    }
     window.close();
   });
 
