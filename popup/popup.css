@@ -21,3 +21,6 @@ button.alt { background: transparent; color: var(--dark); border: 1.5px solid va
 .view { display: inline-block; margin-top: 4px; color: var(--pink); font-weight: 600; text-decoration: none; }
 .view:hover { text-decoration: underline; }
 [hidden] { display: none !important; }
+body.android { width: auto; max-width: 480px; }
+.qs { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 400; color: var(--muted); font-size: 12px; }
+.qs input { margin: 0; }

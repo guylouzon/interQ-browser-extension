@@ -49,6 +49,9 @@
     "gecko": {
       "id": "save@interq.link",
       "strict_min_version": "115.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "140.0"
     }
   }
 }
