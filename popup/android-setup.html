@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>interQ setup</title><style>
+body{font:17px/1.5 system-ui,sans-serif;color:#17363c;background:#f4f8f7;margin:0;padding:24px}main{max-width:540px;margin:24px auto;background:white;border:1px solid #c8d9d4;border-radius:16px;padding:24px}h1{font-size:28px;margin-top:0}button,a.button{display:block;box-sizing:border-box;width:100%;font:inherit;padding:13px 16px;margin:14px 0;border-radius:9px;border:1px solid #166854;background:#166854;color:white;text-align:center;text-decoration:none;cursor:pointer}#status{padding:12px;background:#edf5f2;border-radius:8px;min-height:48px}small{display:block;color:#49615e}button:focus-visible,a:focus-visible{outline:3px solid #db9b2b;outline-offset:3px}</style></head>
+<body><main><h1>Save without the extra screen</h1><p>Set up Firefox for Android once. Then choose interQ from Firefox's extension menu to save the current page in the background. No save form or page opens.</p>
+<button id="allow">1. Allow access and notifications</button>
+<a class="button" id="signin" href="https://interq.link/signup-login.html?source=addon" target="_blank" rel="noopener">2. Sign in or register</a>
+<p>Already signed in to interQ in this Firefox profile? You can skip step 2. Return here after signing in.</p>
+<button id="check">3. Check setup</button><p id="status" role="status" aria-live="polite">Setup not checked yet. No link will be saved by this page.</p>
+<small>Enable Firefox notifications in Android settings too. Blocked notifications cannot show save results. If access to notifications is removed, this extension will not save silently. Reopen this page from the extension's settings to restore access. Login may expire: tap the sign-in notification, sign in, then return to the article and select interQ again. Links are not automatically retried.</small>
+<p><small>Desktop Firefox keeps its existing save popup. This setup is for Android only.</small></p></main><script src="../lib/interq.js"></script><script src="android-setup.js"></script></body></html>
